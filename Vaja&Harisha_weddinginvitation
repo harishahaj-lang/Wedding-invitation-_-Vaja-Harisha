@@ -1,0 +1,897 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c2d">
+<title>Wedding Invitation | V & H</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #123c2d;
+  --deep: #09271e;
+  --gold: #c6a45b;
+  --pale: #f8f2e6;
+  --ink: #294438;
+  --cream: #fffaf0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--pale);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+}
+
+body.lock {
+  overflow: hidden;
+}
+
+/* ENVELOPE OPENING SCREEN */
+
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: radial-gradient(circle at 50% 45%, #285b43 0, #123c2d 48%, #071e17 100%);
+  transition: opacity .9s ease, visibility .9s ease;
+  overflow: hidden;
+}
+
+#opening::before,
+#opening::after {
+  content: '✿  ❀  ✧  ❀  ✿';
+  position: absolute;
+  color: #d8bd7b;
+  opacity: .55;
+  letter-spacing: 18px;
+  font-size: clamp(17px, 4vw, 30px);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#opening::before {
+  top: 7%;
+  left: 4%;
+  transform: rotate(-12deg);
+}
+
+#opening::after {
+  bottom: 7%;
+  right: 4%;
+  transform: rotate(168deg);
+}
+
+.opening-inner {
+  width: min(430px, 94vw);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.intro-small {
+  color: #ead8a8;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin-bottom: 24px;
+}
+
+.envelope-wrap {
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  cursor: pointer;
+  filter: drop-shadow(0 22px 25px #0005);
+}
+
+.envelope {
+  position: relative;
+  width: min(340px, 84vw);
+  height: 218px;
+  background: #e9d8b4;
+  border: 1px solid #d5b979;
+  border-radius: 5px;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #e6d3a9, #f8edcf);
+  border-radius: 5px;
+}
+
+.env-letter {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 10px;
+  height: 84%;
+  background: #fffaf0;
+  border: 1px solid #d8c18b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 1;
+  transition: transform 1s ease .25s, bottom 1s ease .25s;
+}
+
+.env-letter .monogram {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+
+.env-letter small {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #65796a;
+  margin-top: 8px;
+}
+
+.env-left,
+.env-right,
+.env-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.env-left {
+  background: linear-gradient(135deg, #d9c394, #f0e2c1);
+  clip-path: polygon(0 0, 51% 51%, 0 100%);
+}
+
+.env-right {
+  background: linear-gradient(225deg, #d4bd8d, #efe0bd);
+  clip-path: polygon(100% 0, 49% 51%, 100% 100%);
+}
+
+.env-bottom {
+  background: linear-gradient(0deg, #d1b982, #eddfbd);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+}
+
+.env-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(180deg, #f2e4c3, #d6c08e);
+  clip-path: polygon(0 0, 100% 0, 50% 57%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform .95s ease;
+  backface-visibility: hidden;
+}
+
+.seal {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f0d98d, #a67d35 75%);
+  border: 2px solid #f3e1ad;
+  display: grid;
+  place-items: center;
+  color: #fff6dc;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  box-shadow: 0 3px 9px #70501d66;
+  transition: opacity .3s;
+}
+
+.opening-hint {
+  color: #f6e8c6;
+  font-size: 16px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+.open-btn {
+  margin-top: 20px;
+  border: 1px solid #d8bd7b;
+  background: transparent;
+  color: #f8edcf;
+  padding: 12px 29px;
+  letter-spacing: 3px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+#opening.opening-away {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.opened .env-flap {
+  transform: rotateX(180deg);
+}
+
+.opened .seal {
+  opacity: 0;
+}
+
+.opened .env-letter {
+  transform: translateY(-115px);
+  bottom: 0;
+}
+
+/* MAIN INVITATION */
+
+main {
+  display: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+main.visible {
+  display: block;
+}
+
+main.ready {
+  opacity: 1;
+}
+
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(#09271ecf, #09271edb), radial-gradient(circle at center, #2c684a, #09271e);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero:before,
+.hero:after {
+  content: '❀  ✿  ❀';
+  position: absolute;
+  color: #d2b66e;
+  opacity: .45;
+  font-size: clamp(30px, 8vw, 70px);
+  letter-spacing: 18px;
+}
+
+.hero:before {
+  top: 35px;
+  left: 0;
+  right: 0;
+}
+
+.hero:after {
+  bottom: 35px;
+  left: 0;
+  right: 0;
+}
+
+.hero-frame {
+  border: 1px solid #c9aa65;
+  padding: 55px 24px;
+  max-width: 720px;
+  width: 100%;
+  position: relative;
+}
+
+.hero-frame:before {
+  content: '✧';
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--green);
+  padding: 0 15px;
+  color: #e4cc8e;
+  font-size: 27px;
+}
+
+.bismillah {
+  font-size: 25px;
+  color: #e7d39d;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #e0c783;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 12vw, 94px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 22px 0 8px;
+  color: #d9bd78;
+}
+
+.amp {
+  font-family: 'Playfair Display', serif;
+  font-size: 35px;
+  color: #fff2d4;
+  margin: 0;
+}
+
+.hero-date {
+  font-size: 22px;
+  letter-spacing: 3px;
+  margin-top: 30px;
+}
+
+/* INVITATION SECTIONS */
+
+.section {
+  padding: 78px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.section:nth-child(even) {
+  background: #fffaf0;
+}
+
+.ornament {
+  color: #b3914b;
+  font-size: 27px;
+  letter-spacing: 10px;
+  margin-bottom: 16px;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 6vw, 37px);
+  font-weight: 500;
+  color: var(--green);
+  margin: 0 0 17px;
+}
+
+.section p {
+  font-size: 21px;
+  line-height: 1.5;
+  max-width: 680px;
+  margin: 10px auto;
+}
+
+.names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 11vw, 75px) !important;
+  color: #b18d4a !important;
+  line-height: 1.15 !important;
+}
+
+.divider {
+  width: 100px;
+  height: 1px;
+  background: #c5a45d;
+  margin: 25px auto;
+}
+
+.date-big {
+  font-family: 'Playfair Display', serif;
+  color: var(--green);
+  font-size: clamp(27px, 7vw, 42px);
+  letter-spacing: 2px;
+}
+
+/* NIKAH AND VALIMA */
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 800px;
+  margin: 30px auto 0;
+}
+
+.event {
+  border: 1px solid #c9ad70;
+  background: #fffdf7;
+  padding: 30px 22px;
+  box-shadow: 0 8px 25px #173d2b0c;
+}
+
+.event h3 {
+  font-family: 'Playfair Display', serif;
+  color: #a98743;
+  font-size: 25px;
+  font-weight: 500;
+  margin: 0 0 15px;
+}
+
+.event p {
+  font-size: 20px;
+  margin: 8px auto;
+}
+
+.event .event-date {
+  font-weight: 600;
+  color: var(--green);
+}
+
+.event a {
+  display: inline-block;
+  color: #987536;
+  border-bottom: 1px solid #c9ad70;
+  text-decoration: none;
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 28px auto;
+}
+
+.timebox {
+  background: var(--green);
+  color: #fff5dc;
+  min-width: 75px;
+  padding: 14px 10px;
+}
+
+.timebox strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.timebox span {
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* QUOTE AND FINAL PAGE */
+
+.quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 5vw, 30px) !important;
+  color: #9a7838;
+  font-style: italic;
+}
+
+.footer {
+  background: var(--deep);
+  color: #f5e8c7;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.footer h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 64px;
+  font-weight: 400;
+  color: #d8bb76;
+  margin: 0;
+}
+
+.footer p {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.footer .final-date {
+  letter-spacing: 3px;
+  color: #d8bb76;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media(max-width: 480px) {
+  .section {
+    padding: 62px 17px;
+  }
+
+  .hero-frame {
+    padding: 48px 14px;
+  }
+
+  .envelope {
+    height: 195px;
+  }
+
+  .envelope-wrap {
+    height: 260px;
+  }
+
+  .event {
+    padding: 25px 15px;
+  }
+}
+</style>
+</head>
+
+<body class="lock">
+
+<!-- ENVELOPE SCREEN -->
+
+<section id="opening" aria-label="Open wedding invitation">
+  <div class="opening-inner">
+
+    <div class="intro-small">A Wedding Invitation</div>
+
+    <div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0" aria-label="Open invitation">
+
+      <div class="envelope" id="envelope">
+
+        <div class="env-back"></div>
+
+        <div class="env-letter">
+          <div class="monogram">V &amp; H</div>
+          <small>WEDDING INVITATION</small>
+        </div>
+
+        <div class="env-left"></div>
+        <div class="env-right"></div>
+        <div class="env-bottom"></div>
+        <div class="env-flap"></div>
+
+        <div class="seal">V♥H</div>
+
+      </div>
+    </div>
+
+    <div class="opening-hint">A beautiful beginning awaits</div>
+
+    <button class="open-btn" id="openInvitation">
+      OPEN INVITATION
+    </button>
+
+  </div>
+</section>
+
+<!-- MAIN INVITATION -->
+
+<main id="invitation">
+
+  <!-- HERO PAGE -->
+
+  <section class="hero">
+    <div class="hero-frame">
+
+      <div class="bismillah">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      </div>
+
+      <div class="eyebrow">With the blessings of Allah</div>
+
+      <h1>Vajahath Alikhan</h1>
+
+      <div class="amp">&amp;</div>
+
+      <h1>Haj Harisha</h1>
+
+      <div class="divider"></div>
+
+      <div class="eyebrow">Together with our families</div>
+
+      <p style="font-size:21px">
+        request the honour of your presence<br>
+        at our wedding celebration
+      </p>
+
+      <div class="hero-date">27 · 05 · 2027</div>
+
+    </div>
+  </section>
+
+  <!-- BLESSINGS -->
+
+  <section class="section">
+    <div class="reveal">
+
+      <div class="ornament">✿ ❀ ✿</div>
+
+      <h2>In the Name of Allah</h2>
+
+      <p>
+        With the blessings of Allah, our families warmly invite you
+        to celebrate this joyous occasion with us.
+      </p>
+
+      <p class="quote">“And We Created You In Pairs”</p>
+
+      <p>— Surah An-Naba (78:8)</p>
+
+      <div class="divider"></div>
+
+      <p>
+        May Allah bless this union with love, mercy, peace and barakah.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- SAVE THE DATE -->
+
+  <section class="section">
+    <div class="reveal">
+
+      <div class="ornament">❀ ✧ ❀</div>
+
+      <h2>Save the Date</h2>
+
+      <div class="date-big">27 May 2027</div>
+
+      <p>Thursday · 6:00 PM IST</p>
+
+      <div class="countdown" id="countdown">
+
+        <div class="timebox">
+          <strong id="days">--</strong>
+          <span>Days</span>
+        </div>
+
+        <div class="timebox">
+          <strong id="hours">--</strong>
+          <span>Hours</span>
+        </div>
+
+        <div class="timebox">
+          <strong id="minutes">--</strong>
+          <span>Minutes</span>
+        </div>
+
+        <div class="timebox">
+          <strong id="seconds">--</strong>
+          <span>Seconds</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WEDDING EVENTS -->
+
+  <section class="section">
+    <div class="reveal">
+
+      <div class="ornament">✿ ❀ ✿</div>
+
+      <h2>Wedding Celebrations</h2>
+
+      <div class="event-grid">
+
+        <article class="event">
+
+          <h3>☪ Nikah</h3>
+
+          <p class="event-date">📅 27 May 2027</p>
+
+          <p>🕕 6:00 PM</p>
+
+          <p>📍 Syed Sirajuddeen Dargah</p>
+
+          <a href="https://maps.app.goo.gl/n6ogq5YyVsViVJbD6?g_st=ac"
+             target="_blank"
+             rel="noopener">
+            View Location ↗
+          </a>
+
+        </article>
+
+        <article class="event">
+
+          <h3>❀ Valima</h3>
+
+          <p class="event-date">📅 28 May 2027</p>
+
+          <p>🕑 2:00 PM</p>
+
+          <p>We look forward to celebrating with you.</p>
+
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DUA -->
+
+  <section class="section">
+    <div class="reveal">
+
+      <div class="ornament">❀ ✧ ❀</div>
+
+      <h2>A Prayer for Our New Beginning</h2>
+
+      <p>
+        May Allah place love and compassion between us,
+        guide our hearts towards goodness, and bless our journey
+        together in this life and the next.
+      </p>
+
+      <p class="quote">Ameen</p>
+
+    </div>
+  </section>
+
+  <!-- THANK YOU PAGE -->
+
+  <footer class="footer">
+    <div class="reveal">
+
+      <div class="ornament">✿ ❀ ✿</div>
+
+      <h2>Thank You</h2>
+
+      <p>
+        Looking forward to celebrating our special day with you.
+      </p>
+
+      <p>
+        With the blessings of Allah, our families warmly invite you
+        to celebrate this joyous occasion with us.
+      </p>
+
+      <p class="final-date">27 MAY 2027</p>
+
+      <h2 style="font-family:'Playfair Display',serif;font-size:36px;margin-top:20px">
+        V <span style="color:#e8c5a0">❤️</span> H
+      </h2>
+
+      <p style="color:#d9bd78;letter-spacing:2px">
+        United by Allah's Blessings
+      </p>
+
+    </div>
+  </footer>
+
+</main>
+
+<!-- JAVASCRIPT -->
+
+<script>
+const opening = document.getElementById('opening');
+const wrap = document.getElementById('envelopeWrap');
+const openBtn = document.getElementById('openInvitation');
+const env = document.getElementById('envelope');
+const main = document.getElementById('invitation');
+
+let opened = false;
+
+async function openInvite() {
+
+  if (opened) return;
+
+  opened = true;
+
+  env.classList.add('opened');
+  opening.classList.add('opened');
+
+  openBtn.textContent = 'OPENING…';
+
+  setTimeout(() => {
+
+    opening.classList.add('opening-away');
+
+    main.classList.add('visible');
+
+    document.body.classList.remove('lock');
+
+    requestAnimationFrame(() => {
+      main.classList.add('ready');
+    });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+    });
+
+  }, 1250);
+}
+
+openBtn.addEventListener('click', openInvite);
+
+wrap.addEventListener('click', openInvite);
+
+wrap.addEventListener('keydown', e => {
+
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    openInvite();
+  }
+
+});
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add('in');
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+}, {
+  threshold: 0.15
+});
+
+/* COUNTDOWN */
+
+const target = new Date('2027-05-27T18:00:00+05:30').getTime();
+
+function tick() {
+
+  let d = Math.max(0, target - Date.now());
+
+  document.getElementById('days').textContent =
+    Math.floor(d / 86400000);
+
+  document.getElementById('hours').textContent =
+    Math.floor(d % 86400000 / 3600000);
+
+  document.getElementById('minutes').textContent =
+    Math.floor(d % 3600000 / 60000);
+
+  document.getElementById('seconds').textContent =
+    Math.floor(d % 60000 / 1000);
+
+}
+
+tick();
+
+setInterval(tick, 1000);
+
+</script>
+
+</body>
+</html>
